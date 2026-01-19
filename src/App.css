@@ -1,38 +1,262 @@
-.App {
-  text-align: center;
-}
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.backgroundStyle {
+    font-family: "Pacifico", cursive;
+    font-weight: 400;
+    font-style: normal;
+    min-height: 100vh;
+    background-size: cover;
+    overflow: hidden; 
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
   }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+  
+  .img-class {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .centerImageStyle {
+    width: 250px;
+    height: 250px;
+    margin-bottom: 10px;
   }
-}
+  
+/* Button row stays the same */
+.button-row {
+    position: relative;       /* containing block */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 32px;
+    height: 140px;   
+  }
+  
+  /* Base button */
+  .love-button {
+    font-family: "Pacifico", cursive;
+    font-weight: 400;
+    font-style: normal;
+    min-width: 140px;
+    padding: 14px 32px;
+    font-size: 18px;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: white;
+    color: #222;
+    /* NEW */
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.15),
+      0 0 0 2px rgba(255, 77, 109, 0.35);
+  
+    transition: all 0.3s ease;
+  }
+  
+  /* YES button */
+  .love-button.yes {
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    color: white;
+    box-shadow:
+      0 12px 28px rgba(255, 77, 109, 0.45);
+  }
+  
+  .love-button.yes:hover {
+    transform: translateY(-3px) scale(1.06);
+  }
+  
+  /* NO button */
+  .love-button.no {
+    background: white;
+    color: #333;
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.18);
+  }
+  
+  .love-button.no:hover {
+    transform: translateY(-2px);
+  }
+
+  .love-button.silly {
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    color: white;
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.18);
+    margin: 2px;
+  }
+
+  .love-button.silly:hover {
+    transform: translateY(-2px);
+  }
+
+
+  .text-card {
+    background: rgba(255, 255, 255, 0.75);
+    padding: 18px 28px;
+    border-radius: 5px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease forwards;
+  }
+  
+  .fade-in.delay-1 {
+    animation-delay: 0.3s;
+  }
+  
+  .fade-in.delay-2 {
+    animation-delay: 0.6s;
+  }
+  
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+
+  .heartbeat {
+    animation: heartbeat 1.5s infinite;
+  }
+  
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .no-move {        
+    position: fixed;
+    z-index: 999;
+    transition: left 0.25s ease, top 0.25s ease;
+  }
+  
+
+  /* Shake animation */
+.shake {
+    animation: shake 0.2s linear;
+  }
+  
+  @keyframes shake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-4px, 4px); }
+    50% { transform: translate(4px, -4px); }
+    75% { transform: translate(-4px, -4px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .emoji-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  
+  .emoji-row button {
+    font-size: 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  
+  .emoji-row button:hover {
+    transform: scale(1.3) rotate(10deg);
+  }
+  
+  .feedback-input {
+    width: 100%;
+    max-width: 320px;
+    height: 80px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    resize: none;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+
+  .love-letter {
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 20px 0;
+    max-width: 360px;
+  }
+  
+  /* Soft card look (if not already present) */
+  .text-card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .cursor::after {
+    content: "|";
+    margin-left: 4px;
+    animation: blink 1s infinite;
+  }
+  
+  @keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+  }
+
+  
+  .floating-heart {
+    position: fixed;
+    bottom: 0;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: floatUp ease-in forwards;
+    z-index: 9999;
+  }
+  
+  .floating-heart::before,
+  .floating-heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+  }
+  
+  .floating-heart::before {
+    top: -10px;
+    left: 0;
+  }
+  
+  .floating-heart::after {
+    left: -10px;
+    top: 0;
+  }
+  
+  @keyframes floatUp {
+    0% {
+      opacity: 1;
+      transform: translateY(0) rotate(45deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-200px) rotate(45deg);
+    }
+  }
+  
+  
+  
